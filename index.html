@@ -1,0 +1,81 @@
+git checkout main
+git pull origin main
+git checkout -b feature/mithun-4AL25CS081
+
+cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donor Finder System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Blood Donor Finder System</h1>
+    <p>Find and manage available blood donors quickly</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <select id="blood-group-filter" onchange="filterDonors()">
+        <option value="">All Blood Groups</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+      </select>
+      <input type="text" id="city-search" placeholder="Search by city..." oninput="filterDonors()" />
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Blood Group</th>
+          <th>City</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="donor-table-body"></tbody>
+    </table>
+  </main>
+
+  <script src="donors.js"></script>
+  <script src="render.js"></script>
+  <script src="actions.js"></script>
+  <script src="search.js"></script>
+  <script>
+    renderDonors(donors);
+  </script>
+</body>
+</html>
+EOF
+
+cat << 'EOF' > README.md
+# Blood Donor Finder System
+
+A modular web application to search, filter, and toggle availability for blood donors.
+
+## Team Members
+- **4AL25CS081** — Mithun Chidambar Rao Kulkarni (`index.html`, `README.md`)
+- **4AL25CS082** — Mohit Verma (`donors.js`)
+- **4AL25CS083** — Monika P V (`render.js`)
+- **4AL25CS084** — Monitha R (`actions.js`)
+- **4AL25CS085** — Muhammad Ayaan Hussain (`style.css`, `search.js`)
+EOF
+
+git add index.html README.md
+git commit --author="Mithun <mithun-email@example.com>" -m "Add index.html and README.md"
+git push -u origin feature/mithun-4AL25CS081
+
+git checkout main
+git merge --no-ff feature/mithun-4AL25CS081 -m "Merge feature/mithun-4AL25CS081 into main"
+git push origin main
