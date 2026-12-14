@@ -31,4 +31,3 @@ function renderDonors(list) {
     tbody.appendChild(row);
   });
 }
-EOF

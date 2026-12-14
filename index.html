@@ -12,7 +12,7 @@
     <p class="subtitle">Find and manage available blood donors quickly</p>
 
     <div class="controls">
-      <select id="bloodGroupFilter">
+      <select id="blood-group-filter" onchange="filterDonors()">
         <option value="">All Blood Groups</option>
         <option value="A+">A+</option>
         <option value="A-">A-</option>
@@ -23,7 +23,7 @@
         <option value="AB+">AB+</option>
         <option value="AB-">AB-</option>
       </select>
-      <input type="text" id="citySearch" placeholder="Search by city (e.g. Mangaluru, Bengaluru)..." />
+      <input type="text" id="city-search" oninput="filterDonors()" placeholder="Search by city (e.g. Mangaluru, Bengaluru)..." />
     </div>
 
     <table>
@@ -37,7 +37,7 @@
           <th>Action</th>
         </tr>
       </thead>
-      <tbody id="donorTableBody"></tbody>
+      <tbody id="donor-tbody"></tbody>
     </table>
   </div>
 
@@ -45,5 +45,12 @@
   <script src="render.js"></script>
   <script src="search.js"></script>
   <script src="actions.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderDonors === "function" && typeof donors !== "undefined") {
+        renderDonors(donors);
+      }
+    });
+  </script>
 </body>
 </html>
