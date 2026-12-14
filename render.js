@@ -1,15 +1,14 @@
-cat << 'EOF' > render.js
-// Determine the donor's availability status label
 function getDonorStatus(donor) {
   return donor.available ? "Available" : "Unavailable";
 }
 
-// Render the donor rows inside the table body
 function renderDonors(list) {
-  const tbody = document.getElementById("donor-table-body");
+  const tbody = document.getElementById("donor-tbody");
+  if (!tbody) return;
+
   tbody.innerHTML = "";
 
-  if (list.length === 0) {
+  if (!list || list.length === 0) {
     tbody.innerHTML = '<tr><td colspan="6">No donors found</td></tr>';
     return;
   }
@@ -25,7 +24,7 @@ function renderDonors(list) {
       "<td>" + d.phone + "</td>" +
       '<td><span class="badge ' + status.toLowerCase() + '">' + status + "</span></td>" +
       "<td>" +
-        '<button onclick="handleAvailabilityChange(' + d.id + ')">Toggle Status</button>' +
+        '<button type="button" onclick="handleAvailabilityChange(' + d.id + ')">Toggle Status</button>' +
       "</td>";
 
     tbody.appendChild(row);
