@@ -1,4 +1,3 @@
-// Filter donors by selected blood group and city input
 function filterDonors() {
   const bloodGroup = document.getElementById("blood-group-filter").value;
   const cityQuery = document.getElementById("city-search").value.trim().toLowerCase();
@@ -11,4 +10,9 @@ function filterDonors() {
 
   renderDonors(filtered);
 }
-// Search and filter logic verified by Muhammad Ayaan (4AL25CS085)
+
+function resetFilters() {
+  document.getElementById("blood-group-filter").value = "";
+  document.getElementById("city-search").value = "";
+  renderDonors(donors);
+}

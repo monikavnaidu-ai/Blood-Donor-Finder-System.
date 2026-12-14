@@ -8,10 +8,12 @@
 </head>
 <body>
   <div class="container">
-    <h1>Blood Donor Finder System</h1>
-    <p class="subtitle">Find and manage available blood donors quickly</p>
+    <header class="header">
+      <h1>Blood Donor Finder System</h1>
+      <p class="subtitle">Search donors by blood group and city, add new donors, and toggle availability</p>
+    </header>
 
-    <div class="controls">
+    <section class="controls" aria-label="Search and filter donors">
       <select id="blood-group-filter" onchange="filterDonors()">
         <option value="">All Blood Groups</option>
         <option value="A+">A+</option>
@@ -23,22 +25,55 @@
         <option value="AB+">AB+</option>
         <option value="AB-">AB-</option>
       </select>
-      <input type="text" id="city-search" oninput="filterDonors()" placeholder="Search by city (e.g. Mangaluru, Bengaluru)..." />
-    </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Blood Group</th>
-          <th>City</th>
-          <th>Phone</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="donor-tbody"></tbody>
-    </table>
+      <input
+        type="text"
+        id="city-search"
+        oninput="filterDonors()"
+        placeholder="Search by city (e.g. Mangaluru, Bengaluru, Moodabidri)..."
+      />
+
+      <button type="button" class="secondary-btn" onclick="resetFilters()">Reset</button>
+    </section>
+
+    <section class="add-donor-box" aria-label="Add new donor">
+      <h2>Add New Donor</h2>
+      <form id="add-donor-form" onsubmit="handleAddDonor(event)">
+        <div class="form-grid">
+          <input type="text" id="donor-name" placeholder="Full Name" required />
+          <select id="donor-blood-group" required>
+            <option value="">Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+          <input type="text" id="donor-city" placeholder="City" required />
+          <input type="tel" id="donor-phone" placeholder="Phone (10 digits)" pattern="[0-9]{10}" required />
+          <button type="submit">Add Donor</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="table-wrap" aria-label="Donor directory">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>City</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="donor-tbody"></tbody>
+      </table>
+    </section>
   </div>
 
   <script src="donors.js"></script>
